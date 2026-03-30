@@ -1,0 +1,25 @@
+code: core
+name: "VA Core Module"
+
+header: "Configuracao Central do VA"
+subheader: "Configure as opcoes centrais da sua instalacao VA.\nEstas configuracoes serao usadas em todas as skills, workflows e agentes instalados."
+
+user_name:
+  prompt: "Como os agentes devem chamar voce? (Use seu nome ou nome da equipe)"
+  default: "Usuario"
+  result: "{value}"
+
+communication_language:
+  prompt: "Em qual idioma os agentes devem se comunicar com voce?"
+  default: "Portugues"
+  result: "{value}"
+
+document_output_language:
+  prompt: "Idioma preferido para documentos gerados?"
+  default: "Portugues"
+  result: "{value}"
+
+output_folder:
+  prompt: "Onde os arquivos de saida devem ser salvos?"
+  default: "_va-output"
+  result: "{project-root}/{value}"

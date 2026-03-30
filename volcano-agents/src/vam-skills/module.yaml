@@ -1,0 +1,43 @@
+code: vam
+name: "Metodo Volcano para Desenvolvimento Agil com IA"
+description: "Framework de desenvolvimento agil orientado por IA"
+default_selected: true
+
+project_name:
+  prompt: "Qual o nome do seu projeto?"
+  default: "{directory_name}"
+  result: "{value}"
+
+user_skill_level:
+  prompt:
+    - "Qual seu nivel de experiencia em desenvolvimento?"
+    - "Isso afeta como os agentes explicam conceitos na conversa."
+  default: "intermediario"
+  result: "{value}"
+  single-select:
+    - value: "iniciante"
+      label: "Iniciante - Explique as coisas com clareza"
+    - value: "intermediario"
+      label: "Intermediario - Equilibre detalhe com velocidade"
+    - value: "especialista"
+      label: "Especialista - Seja direto e tecnico"
+
+planning_artifacts:
+  prompt: "Onde os artefatos de planejamento devem ser armazenados? (Brainstorming, Resumos, PRDs, Designs UX, Arquitetura, Epicos)"
+  default: "{output_folder}/artefatos-planejamento"
+  result: "{project-root}/{value}"
+
+implementation_artifacts:
+  prompt: "Onde os artefatos de implementacao devem ser armazenados? (Status de sprint, historias, revisoes, retrospectivas, saida do Fluxo Rapido)"
+  default: "{output_folder}/artefatos-implementacao"
+  result: "{project-root}/{value}"
+
+project_knowledge:
+  prompt: "Onde o conhecimento de longo prazo do projeto deve ser armazenado? (docs, pesquisa, referencias)"
+  default: "docs"
+  result: "{project-root}/{value}"
+
+directories:
+  - "{planning_artifacts}"
+  - "{implementation_artifacts}"
+  - "{project_knowledge}"

@@ -94,3 +94,28 @@ Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHea
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+
+## VA (Volcano Agents) Framework
+
+`volcano-agents/` contains a proprietary AI agent framework — a Portuguese-language adaptation of BMAD-METHOD. It is a standalone directory (not a workspace package) containing documentation, agent personas, workflows, and templates.
+
+### Structure
+
+- `src/core-skills/` — 11 core skills usable in any phase (help, brainstorming, party-mode, distillator, reviews, etc.)
+- `src/vam-skills/1-analise/` — Phase 1: Analysis (analyst agent, tech writer, product brief, PRFAQ, project docs)
+- `src/vam-skills/2-planejamento/` — Phase 2: Planning (PM agent, UX designer, PRD create/validate/edit, UX design)
+- `src/vam-skills/3-solucao/` — Phase 3: Solution (architect agent, architecture, epics/stories, readiness check)
+- `src/vam-skills/4-implementacao/` — Phase 4: Implementation (SM, dev, QA, flash-dev agents, sprint planning, story creation, code review, retrospective, E2E tests)
+- `docs/` — Quick-start and customization guides
+- `MAPEAMENTO-ARQUIVOS.md` — File mapping BMAD → VA for manual sync
+- `CHANGELOG-BMAD-REF.md` — BMAD version tracking
+- `_bmad-referencia/` — BMAD snapshot for comparison
+
+### Key Conventions
+
+- Command prefix: `//VA-` (e.g., `//VA-ajuda`, `//VA-agente-analista`)
+- Config path: `{project-root}/_va/vam/config.yaml`
+- Output folder: `_va-output/`
+- All content in Brazilian Portuguese
+- 9 agent personas: Maria, Joao, Vicente, Roberto, Amanda, Queiroz, Patricia, Sandra, Bruno
+- 72 total files across agents, workflows, templates, and docs

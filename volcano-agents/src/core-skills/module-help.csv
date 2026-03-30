@@ -1,0 +1,12 @@
+modulo,skill,nome-exibicao,codigo-menu,descricao,acao,args,fase,depois,antes,obrigatorio,localizacao-saida,saidas
+core,va-ajuda,Ajuda VA,AJ,Analisa o estado atual e recomenda proximas acoes,skill,,qualquer-momento,,,,n/a,n/a
+core,va-brainstorming,Sessao de Brainstorming,BS,Facilitar sessoes interativas de brainstorming,skill,,qualquer-momento,,,,{output_folder}/brainstorming,sessao-brainstorming-*.md
+core,va-modo-festa,Modo Festa,MF,Discussoes em mesa redonda entre agentes VA,skill,--model --solo,qualquer-momento,,,,n/a,n/a
+core,va-destilador,Destilador,DS,Comprimir documentos preservando informacoes essenciais,skill,,qualquer-momento,,,,n/a,n/a
+core,va-revisao-editorial-prosa,Revisao Editorial - Prosa,RP,Revisao focada em clareza e tom da prosa,skill,,qualquer-momento,,,,n/a,n/a
+core,va-revisao-editorial-estrutura,Revisao Editorial - Estrutura,RE,Revisao focada em organizacao do documento,skill,,qualquer-momento,,,,n/a,n/a
+core,va-revisao-adversaria,Revisao Adversaria,RA,Identificar fraquezas e falhas em planos,skill,,qualquer-momento,,,,n/a,n/a
+core,va-revisao-casos-extremos,Revisao Casos Extremos,CE,Identificar cenarios limite nao cobertos,skill,,qualquer-momento,,,,n/a,n/a
+core,va-fragmentar-doc,Fragmentar Documento,FD,Dividir documentos grandes em fragmentos menores,skill,,qualquer-momento,,,,n/a,n/a
+core,va-indexar-docs,Indexar Documentos,ID,Criar indice navegavel de documentos do projeto,skill,,qualquer-momento,,,,n/a,n/a
+core,va-elicitacao-avancada,Elicitacao Avancada,EA,Tecnicas avancadas para descoberta de requisitos,skill,,qualquer-momento,,,,n/a,n/a

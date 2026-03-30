@@ -1,0 +1,21 @@
+modulo,skill,nome-exibicao,codigo-menu,descricao,acao,args,fase,depois,antes,obrigatorio,localizacao-saida,saidas
+vam,va-resumo-produto,Resumo do Produto,RP,Criar resumo conciso do produto,skill,,1-analise,,va-criar-prd,false,{planning_artifacts},resumo-produto.md
+vam,va-prfaq,PRFAQ Working Backwards,PF,Desafio PRFAQ para testar conceitos,skill,,1-analise,,va-criar-prd,false,{planning_artifacts},prfaq.md
+vam,va-documentar-projeto,Documentar Projeto,DP,Analisar projeto existente e gerar documentacao,skill,,1-analise,,,false,{project_knowledge},project-context.md
+vam,va-criar-prd,Criar PRD,CP,Criar Documento de Requisitos do Produto,skill,,2-planejamento,,,true,{planning_artifacts},prd.md
+vam,va-validar-prd,Validar PRD,VP,Validar abrangencia e coesao do PRD,skill,,2-planejamento,va-criar-prd,,false,{planning_artifacts},n/a
+vam,va-editar-prd,Editar PRD,EP,Atualizar PRD existente,skill,,2-planejamento,va-criar-prd,,false,{planning_artifacts},prd.md
+vam,va-criar-design-ux,Criar Design UX,CU,Criar plano de UX para informar arquitetura,skill,,2-planejamento,va-criar-prd,va-criar-arquitetura,false,{planning_artifacts},design-ux.md
+vam,va-criar-arquitetura,Criar Arquitetura,CA,Documentar decisoes tecnicas de arquitetura,skill,,3-solucao,va-criar-prd,va-criar-epicos-e-historias,true,{planning_artifacts},arquitetura.md
+vam,va-criar-epicos-e-historias,Criar Epicos e Historias,CE,Decompor PRD em epicos e historias,skill,,3-solucao,va-criar-arquitetura,va-verificar-prontidao,true,{planning_artifacts},epicos.md
+vam,va-verificar-prontidao,Verificar Prontidao,VR,Garantir alinhamento para implementacao,skill,,3-solucao,va-criar-epicos-e-historias,,true,n/a,n/a
+vam,va-gerar-contexto-projeto,Gerar Contexto do Projeto,GC,Gerar project-context.md para agentes IA,skill,,3-solucao,va-criar-arquitetura,,false,{project_knowledge},project-context.md
+vam,va-planejamento-sprint,Planejamento de Sprint,PS,Gerar rastreamento de sprint a partir de epicos,skill,,4-implementacao,va-criar-epicos-e-historias,,true,{implementation_artifacts},sprint-status.yaml
+vam,va-criar-historia,Criar Historia,CH,Preparar historia com contexto completo para dev,skill,,4-implementacao,va-planejamento-sprint,,true,{implementation_artifacts},historia-*.md
+vam,va-dev-historia,Desenvolver Historia,DH,Implementar historia com testes e codigo,skill,,4-implementacao,va-criar-historia,,true,{implementation_artifacts},n/a
+vam,va-revisao-codigo,Revisao de Codigo,RC,Revisao abrangente em multiplas facetas,skill,,4-implementacao,va-dev-historia,,false,n/a,n/a
+vam,va-status-sprint,Status do Sprint,SS,Verificar progresso atual do sprint,skill,,4-implementacao,va-planejamento-sprint,,false,{implementation_artifacts},sprint-status.yaml
+vam,va-corrigir-rumo,Corrigir Rumo,CR,Planejar mudanca de direcao durante implementacao,skill,,4-implementacao,,,false,n/a,n/a
+vam,va-retrospectiva,Retrospectiva,RT,Revisao em grupo do trabalho concluido,skill,,4-implementacao,va-dev-historia,,false,n/a,n/a
+vam,va-qa-gerar-testes-e2e,Gerar Testes E2E,QA,Gerar testes de API e E2E,skill,,4-implementacao,va-dev-historia,,false,n/a,n/a
+vam,va-dev-rapido,Desenvolvimento Rapido,FR,Fluxo rapido da spec a implementacao,skill,,4-implementacao,,,false,{implementation_artifacts},spec-wip.md
