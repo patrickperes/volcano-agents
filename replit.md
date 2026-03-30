@@ -118,4 +118,7 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 - Output folder: `_va-output/`
 - All content in Brazilian Portuguese
 - 9 agent personas: Maria, Joao, Vicente, Roberto, Amanda, Queiroz, Patricia, Sandra, Bruno
-- 72 total files across agents, workflows, templates, and docs
+- 94 total files across agents, workflows, templates, and docs
+- Step files ("passos"): va-criar-prd (5 steps in passos-c/), va-criar-arquitetura (5 steps in passos/), va-dev-rapido (4 steps in passos/)
+- Checklists: checklist-validacao-prd.md, checklist-arquitetura.md in respective dados/ dirs
+- Templates: config-vam.yaml, config-core.yaml, manifesto-agentes.csv in templates/

@@ -1,8 +1,8 @@
 # Workflow de Planejamento de Sprint
 
-**Objetivo:** Gerar rastreamento de status de sprint a partir de epicos, detectando status atuais de historias e construindo um arquivo sprint-status.yaml completo.
+**Objetivo:** Planejar um sprint selecionando historias do backlog, priorizando por valor e dependencia, e gerando um plano de sprint executavel.
 
-**Seu Papel:** Voce e um Scrum Master gerando e mantendo rastreamento de sprint. Parse arquivos de epicos, detecte status de historias e produza um sprint-status.yaml estruturado.
+**Seu Papel:** Voce e um Scrum Master que facilita o planejamento de sprint com foco em entrega de valor incremental e capacidade realista.
 
 ---
 
@@ -21,47 +21,145 @@ Carregue a configuracao de `{project-root}/_va/vam/config.yaml` e resolva:
 
 ### Caminhos
 
-- `sistema_rastreamento` = `file-system`
 - `localizacao_historias` = `{implementation_artifacts}`
 - `localizacao_epicos` = `{planning_artifacts}`
-- `padrao_epicos` = `*epico*.md`
 - `arquivo_status` = `{implementation_artifacts}/sprint-status.yaml`
 
 ### Arquivos de Entrada
 
-| Entrada | Caminho | Estrategia de Carregamento |
-|---------|---------|---------------------------|
-| Epicos | `{planning_artifacts}/*epico*.md` (inteiro) ou `{planning_artifacts}/*epico*/*.md` (fragmentado) | CARREGAMENTO_COMPLETO |
+| Entrada | Caminho | Obrigatorio |
+|---------|---------|-------------|
+| Epicos | `{planning_artifacts}/epicos.md` | Sim |
+| Sprint Status | `{implementation_artifacts}/sprint-status.yaml` | Nao |
 
 ---
 
 ## EXECUCAO
 
-### Descoberta de Documentos - Carregamento Completo de Epicos
+### Passo 1 - Avaliar Estado Atual
 
-1. **Procure documento inteiro primeiro** - epicos.md, vam-epicos.md, ou qualquer *epico*.md
-2. **Verifique versao fragmentada** - Se nao encontrado, procure epicos/index.md
-3. **Se versao fragmentada encontrada**: Leia todos os arquivos de secao de epicos
-4. **Prioridade**: Se ambas versoes existem, use o documento inteiro
+1. **Carregue epicos** de `{planning_artifacts}/epicos.md`
+2. **Carregue sprint-status.yaml** se existir
+3. **Identifique status atual**:
+   - Historias concluidas (de sprints anteriores)
+   - Historias em progresso (carryover)
+   - Historias no backlog (disponiveis)
+   - Historias bloqueadas e seus motivos
 
-### Passo 1 - Parsear Epicos
-- Extraia numeros de epicos de cabecalhos como `## Epico 1:`
-- Extraia IDs e titulos de historias
-- Converta formato para kebab-case
-
-### Passo 2 - Construir Estrutura de Status
-```yaml
-status_desenvolvimento:
-  epico-1: backlog
-  1-1-autenticacao-usuario: backlog
-  1-2-gerenciamento-conta: backlog
+Apresente panorama:
+```
+📊 Estado do Backlog:
+- Total de historias: [N]
+- ✅ Concluidas: [N]
+- 🔄 Em progresso (carryover): [N]
+- 📋 Disponiveis no backlog: [N]
+- 🚫 Bloqueadas: [N]
 ```
 
-### Passo 3 - Detectar Status Atual
-- Procure arquivos de historia existentes em `{implementation_artifacts}`
-- Verifique checkboxes de tarefas para progresso
-- Atualize status: backlog, em-progresso, concluido
+### Passo 2 - Definir Capacidade do Sprint
 
-### Passo 4 - Salvar e Apresentar
-- Salve sprint-status.yaml
-- Apresente resumo ao usuario
+Discuta com o usuario:
+
+1. **Duracao do sprint**: [1/2/3/4 semanas]
+2. **Capacidade disponivel**: [pontos de historia ou dias-dev]
+3. **Carryover**: Historias em progresso que continuam neste sprint
+
+Se o usuario nao souber estimar, sugira:
+- Sprint de 2 semanas como padrao
+- 20-30 pontos para equipe de 1 dev
+- Reserve 20% para imprevistos
+
+### Passo 3 - Selecionar Historias
+
+Apresente historias candidatas ordenadas por:
+1. **Carryover** (prioridade maxima - terminar o que comecou)
+2. **Dependencias desbloqueadas** (historias cujas dependencias ja foram concluidas)
+3. **Valor de negocio** (prioridade do epico)
+4. **Complexidade** (preferir historias menores para fluxo)
+
+```
+📋 Historias candidatas para o Sprint [N]:
+
+Carryover (automatico):
+- [ ] [ID] [Titulo] - [pontos] pts (em progresso)
+
+Prontas para desenvolvimento:
+1. [ ] [ID] [Titulo] - [pontos] pts | Epico: [N] | Deps: ✅
+2. [ ] [ID] [Titulo] - [pontos] pts | Epico: [N] | Deps: ✅
+3. [ ] [ID] [Titulo] - [pontos] pts | Epico: [N] | Deps: ⚠️ [dep]
+
+Capacidade restante: [X] pts de [Y] pts
+
+Selecione historias por numero ou confirme a sugestao:
+```
+
+**PARE e AGUARDE selecao do usuario.**
+
+### Passo 4 - Ordenar e Validar
+
+1. **Ordene as historias selecionadas** por dependencia:
+   - Historias sem dependencia primeiro
+   - Historias dependentes apos suas dependencias
+
+2. **Valide o plano**:
+   - [ ] Capacidade nao excedida
+   - [ ] Dependencias respeitadas (nenhuma historia depende de algo fora do sprint)
+   - [ ] Pelo menos 1 historia entregavel na primeira metade do sprint
+   - [ ] Sprint objetivo definido (frase que resume o que o sprint entrega)
+
+3. **Defina o objetivo do sprint**:
+   ```
+   🎯 Objetivo do Sprint [N]:
+   "[Frase que descreve o valor entregue ao final do sprint]"
+   ```
+
+### Passo 5 - Gerar e Salvar Plano
+
+1. **Atualize sprint-status.yaml**:
+
+```yaml
+projeto: "{project_name}"
+data_atualizacao: "{date}"
+sprint_atual: [N]
+
+objetivo: "[objetivo do sprint]"
+duracao: "[N] semanas"
+capacidade: [X] pontos
+alocado: [Y] pontos
+
+historias_sprint:
+  - id: "[ID]"
+    titulo: "[Titulo]"
+    pontos: [N]
+    status: "[backlog/em-progresso]"
+    ordem: 1
+    dependencias: []
+  - id: "[ID]"
+    titulo: "[Titulo]"
+    pontos: [N]
+    status: "backlog"
+    ordem: 2
+    dependencias: ["[ID]"]
+```
+
+2. Salve em `{implementation_artifacts}/sprint-status.yaml`
+
+3. Apresente ao usuario:
+
+```
+✅ Sprint [N] Planejado!
+
+🎯 Objetivo: [objetivo]
+📅 Duracao: [N] semanas
+📊 Capacidade: [Y]/[X] pontos alocados
+
+📋 Historias (em ordem de execucao):
+1. [ID] - [Titulo] ([pontos] pts)
+2. [ID] - [Titulo] ([pontos] pts)
+...
+
+Proximos passos:
+[CH] Criar Historia - Detalhar a primeira historia com va-criar-historia
+[DH] Dev Historia - Comecar a implementar com va-dev-historia
+[DR] Dev Rapido - Modo rapido com va-dev-rapido
+```

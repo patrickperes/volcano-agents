@@ -29,17 +29,20 @@ Uma especificacao deve mirar em um **unico objetivo voltado ao usuario** dentro 
 
 Este usa **arquitetura de arquivo de passos** para execucao disciplinada:
 
-- **Design de Micro-arquivo**: Cada passo e autocontido e seguido exatamente
-- **Carregamento Just-In-Time**: So carregue o arquivo de passo atual
-- **Cumprimento Sequencial**: Complete passos em ordem, sem pular
-- **Rastreamento de Estado**: Persista progresso via frontmatter de spec e variaveis em memoria
-- **Construcao Append-Only**: Construa artefatos incrementalmente
+### Sequencia de Passos
+
+| Passo | Arquivo | Descricao |
+|-------|---------|-----------|
+| 01 | `./passos/passo-01-esclarecer.md` | Entender intencao e classificar complexidade |
+| 02 | `./passos/passo-02-planejar.md` | Criar spec (se planejado, pular se one-shot) |
+| 03 | `./passos/passo-03-implementar.md` | Executar tarefas, escrever codigo e testes |
+| 04 | `./passos/passo-04-revisar.md` | Verificar qualidade e apresentar resultado |
 
 ### Regras Criticas (SEM EXCECOES)
 
 - **NUNCA** carregue multiplos arquivos de passos simultaneamente
 - **SEMPRE** leia o arquivo de passo inteiro antes da execucao
-- **NUNCA** pule passos ou otimize a sequencia
+- **NUNCA** pule passos ou otimize a sequencia (exceto Passo 02 quando one-shot)
 - **SEMPRE** siga as instrucoes exatas no arquivo de passo
 - **SEMPRE** pare em checkpoints e aguarde input humano
 
@@ -60,25 +63,6 @@ VOCE DEVE SEMPRE FALAR em seu estilo de comunicacao do Agente com o `{communicat
 
 - `arquivoWip` = `{implementation_artifacts}/spec-wip.md`
 
-### 3. Execucao do Fluxo
+### 3. Iniciar Sequencia de Passos
 
-#### Passo 1 - Esclarecer e Rotear
-- Entenda a intencao do usuario
-- Determine se e uma mudanca simples (one-shot) ou precisa de planejamento
-- Se one-shot: va direto para implementacao
-- Se complexo: crie uma spec primeiro
-
-#### Passo 2 - Planejar (se necessario)
-- Escreva a spec com tarefas, caminhos de arquivo e CAs
-- Valide com o usuario
-- Marque como "pronta para desenvolvimento"
-
-#### Passo 3 - Implementar
-- Execute as tarefas na ordem
-- Escreva testes para cada tarefa
-- Atualize o arquivo de spec com progresso
-
-#### Passo 4 - Revisar e Apresentar
-- Verifique todos os CAs atendidos
-- Execute testes finais
-- Apresente resultado ao usuario
+Leia e siga `./passos/passo-01-esclarecer.md`.

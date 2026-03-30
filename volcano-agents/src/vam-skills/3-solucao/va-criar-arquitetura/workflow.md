@@ -1,3 +1,8 @@
+---
+main_config: '{project-root}/_va/vam/config.yaml'
+outputFile: '{planning_artifacts}/arquitetura.md'
+---
+
 # Workflow de Arquitetura
 
 **Objetivo:** Criar decisoes abrangentes de arquitetura atraves de descoberta colaborativa passo-a-passo que garante que agentes IA implementem consistentemente.
@@ -16,6 +21,31 @@ Este usa **arquitetura de micro-arquivo** para execucao disciplinada:
 - Construcao append-only do documento atraves de conversa
 - Voce NUNCA prossegue para um arquivo de passo se o passo atual indica que o usuario deve aprovar e indicar continuacao.
 
+### Sequencia de Passos
+
+| Passo | Arquivo | Descricao |
+|-------|---------|-----------|
+| 01 | `./passos/passo-01-contexto.md` | Carregar entradas e mapear contexto |
+| 02 | `./passos/passo-02-decisoes-alto-nivel.md` | Padrao arquitetural, stack e hosting |
+| 03 | `./passos/passo-03-design-sistema.md` | Componentes, APIs, modelo de dados |
+| 04 | `./passos/passo-04-transversais.md` | Auth, erros, cache, logging, padroes |
+| 05 | `./passos/passo-05-documentacao.md` | Revisao final, ADRs e compilacao |
+
+### Dados de Apoio
+
+- **Template de saida**: `./dados/template-decisao-arquitetura.md`
+- **Checklist de validacao**: `./dados/checklist-arquitetura.md`
+
+### Regras Criticas (SEM EXCECOES)
+
+- NUNCA carregue multiplos arquivos de passos simultaneamente
+- SEMPRE leia o arquivo de passo inteiro antes da execucao
+- NUNCA pule passos ou otimize a sequencia
+- SEMPRE atualize frontmatter de arquivos de saida ao escrever a saida final para um passo
+- SEMPRE siga as instrucoes exatas no arquivo de passo
+- SEMPRE pare em menus e aguarde input do usuario
+- NUNCA crie listas mentais de tarefas a partir de passos futuros
+
 ## Ativacao
 
 1. Carregue a configuracao de `{project-root}/_va/vam/config.yaml` e resolva:
@@ -25,34 +55,9 @@ Este usa **arquitetura de micro-arquivo** para execucao disciplinada:
    - Use `{planning_artifacts}` para localizacao de saida e varredura de artefatos
    - Use `{project_knowledge}` para varredura de contexto adicional
 
-2. EXECUCAO
+VOCE DEVE SEMPRE FALAR em seu estilo de comunicacao do Agente com o `{communication_language}` configurado.
+VOCE DEVE SEMPRE ESCREVER todo conteudo de artefatos e documentos em `{document_output_language}`.
 
-Inicie a conversa de descoberta arquitetural:
+2. **Inicializar arquivo de saida**: Copie `./dados/template-decisao-arquitetura.md` para `{outputFile}`, substituindo variaveis do template.
 
-### Passo 1 - Descoberta de Contexto
-- Carregue documentos de entrada (PRD, design UX) dos `{planning_artifacts}`
-- Identifique requisitos tecnicos do PRD
-- Pergunte sobre restricoes tecnicas existentes
-
-### Passo 2 - Decisoes de Alto Nivel
-- Tipo de aplicacao (web, mobile, API, etc.)
-- Stack tecnologico (linguagens, frameworks)
-- Estrategia de hospedagem/deploy
-- Padrao arquitetural (monolito, microservicos, serverless)
-
-### Passo 3 - Design do Sistema
-- Componentes principais e suas responsabilidades
-- Fluxo de dados entre componentes
-- APIs e contratos de integracao
-- Estrategia de banco de dados e modelo de dados
-
-### Passo 4 - Decisoes Transversais
-- Autenticacao e autorizacao
-- Tratamento de erros e logging
-- Estrategia de cache
-- Monitoramento e observabilidade
-
-### Passo 5 - Documentacao Final
-- Compile todas as decisoes no template de arquitetura
-- Valide com o usuario
-- Salve em `{planning_artifacts}/arquitetura.md`
+3. **Iniciar sequencia de passos**: Leia e siga `./passos/passo-01-contexto.md`.
