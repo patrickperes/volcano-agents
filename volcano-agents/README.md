@@ -14,6 +14,70 @@ O VA (Volcano Agents) e um framework de desenvolvimento agil orientado por IA qu
 - **Modo Festa** - Discussoes colaborativas entre multiplos agentes
 - **Fluxo Rapido** - Para tarefas menores que nao precisam do ciclo completo
 
+## Instalacao via npx
+
+```bash
+# Instalacao interativa (recomendado)
+npx volcano-agents install
+
+# Instalacao completa sem perguntas
+npx volcano-agents install --full
+
+# Especificar IDE
+npx volcano-agents install --tools claude-code,cursor
+
+# Todas as opcoes
+npx volcano-agents install --directory ./meu-projeto --tools claude-code --user-name "Joao" -y
+```
+
+### Requisitos
+
+- Node.js >= 18
+
+### IDEs Suportados
+
+| IDE | Flag | Formato dos Comandos |
+|-----|------|---------------------|
+| Claude Code | `claude-code` | `.claude/commands/*.md` |
+| Cursor | `cursor` | `.cursor/rules/*.mdc` |
+| VS Code (Copilot) | `vscode` | `.github/copilot-instructions/*.md` |
+| Augment Code | `augment-code` | `.augment/commands/*.md` |
+| Kiro | `kiro` | `.kiro/commands/*.md` |
+| Trae | `trae` | `.trae/rules/*.md` |
+
+### Comandos do CLI
+
+```bash
+npx volcano-agents install     # Instalar VA no projeto
+npx volcano-agents uninstall   # Remover VA do projeto
+npx volcano-agents status      # Verificar status da instalacao
+npx volcano-agents list        # Listar agentes e skills disponiveis
+npx volcano-agents list --agents   # Listar apenas agentes
+npx volcano-agents list --skills   # Listar apenas skills
+```
+
+### Estrutura Apos Instalacao
+
+```
+seu-projeto/
+├── _va/
+│   ├── core/              # Skills centrais (ajuda, brainstorm, modo festa, etc.)
+│   ├── vam/               # Workflows VAM por fase
+│   │   ├── 1-analise/     # Analise e pesquisa
+│   │   ├── 2-planejamento/# PRD, design UX
+│   │   ├── 3-solucao/     # Arquitetura, epicos
+│   │   ├── 4-implementacao/# Sprint, dev, QA
+│   │   └── config.yaml    # Configuracao VAM
+│   └── _config/
+│       └── manifesto-agentes.csv  # Dados dos 9 agentes
+├── _va-output/
+│   ├── artefatos-planejamento/    # PRDs, arquitetura, epicos
+│   └── artefatos-implementacao/   # Historias, sprint status
+├── .claude/commands/      # Stubs para Claude Code (se selecionado)
+├── .cursor/rules/         # Stubs para Cursor (se selecionado)
+└── ...                    # Stubs para outros IDEs
+```
+
 ## Ciclo de Desenvolvimento em 4 Fases
 
 ```
@@ -45,15 +109,9 @@ Fase 1: ANALISE        -> Fase 2: PLANEJAMENTO    -> Fase 3: SOLUCAO         -> 
 - Revisao de codigo
 - Retrospectiva
 
-## Inicio Rapido
+## Uso
 
-```bash
-# Instalar no seu projeto
-# (copie a pasta volcano-agents para seu projeto)
-cp -r volcano-agents/_va seu-projeto/_va
-```
-
-Depois, no seu IDE com suporte a agentes IA (Claude Code, Cursor, etc.):
+Depois de instalar, abra seu IDE e use os comandos:
 
 ```
 //VA-ajuda              # Ver o que fazer a seguir
@@ -80,27 +138,6 @@ Depois, no seu IDE com suporte a agentes IA (Claude Code, Cursor, etc.):
 | `//VA-agente-dev` | Amanda | Desenvolvedora senior |
 | `//VA-agente-qa` | Queiroz | Engenheiro de QA |
 | `//VA-agente-dev-rapido` | Bruno | Desenvolvedor full-stack rapido |
-
-## Estrutura de Diretorios
-
-```
-_va/                              # Diretorio de instalacao no projeto
-  vam/                            # VA Method config
-    config.yaml                   # Configuracao central
-
-src/
-  core-skills/                    # Skills fundamentais (qualquer fase)
-    va-ajuda/                     # Sistema de ajuda
-    va-brainstorming/             # Sessoes de brainstorming
-    va-modo-festa/                # Discussao multi-agente
-    va-destilador/                # Compressao de documentos
-    ...
-  vam-skills/                     # Skills do VA Method
-    1-analise/                    # Fase 1
-    2-planejamento/               # Fase 2
-    3-solucao/                    # Fase 3
-    4-implementacao/              # Fase 4
-```
 
 ## Documentacao
 

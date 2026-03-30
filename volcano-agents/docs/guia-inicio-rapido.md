@@ -2,37 +2,47 @@
 
 ## Pre-requisitos
 
-- IDE com suporte a agentes IA (Claude Code, Cursor, Windsurf, etc.)
-- Projeto de software existente ou novo
+- Node.js >= 18
+- IDE com suporte a agentes IA (Claude Code, Cursor, VS Code, Augment Code, Kiro, Trae)
 
 ## Instalacao
 
-1. Copie a pasta `volcano-agents/` para seu projeto ou mantenha como referencia separada
-2. Crie o diretorio `_va/` na raiz do seu projeto:
+### Via npx (recomendado)
 
 ```bash
-mkdir -p _va/vam _va/core _va/_config
+npx volcano-agents install
 ```
 
-3. Crie o arquivo de configuracao `_va/vam/config.yaml`:
+O instalador interativo vai perguntar:
+1. Diretorio de instalacao
+2. Quais IDEs voce usa
+3. Seu nome (para os agentes usarem)
 
-```yaml
-project_name: "Meu Projeto"
-user_name: "Seu Nome"
-communication_language: "Portugues"
-document_output_language: "Portugues"
-user_skill_level: "intermediario"
-output_folder: "_va-output"
-planning_artifacts: "_va-output/artefatos-planejamento"
-implementation_artifacts: "_va-output/artefatos-implementacao"
-project_knowledge: "docs"
+### Instalacao rapida (sem perguntas)
+
+```bash
+npx volcano-agents install --full
 ```
 
-4. Crie o arquivo `_va/core/config.yaml`:
+### Instalacao com opcoes
 
-```yaml
-user_name: "Seu Nome"
-communication_language: "Portugues"
+```bash
+npx volcano-agents install --directory ./meu-projeto --tools claude-code,cursor --user-name "Seu Nome" -y
+```
+
+### IDEs suportados
+
+- `claude-code` - Claude Code
+- `cursor` - Cursor
+- `vscode` - VS Code (GitHub Copilot)
+- `augment-code` - Augment Code
+- `kiro` - Kiro
+- `trae` - Trae
+
+## Verificar Instalacao
+
+```bash
+npx volcano-agents status
 ```
 
 ## Primeiro Uso
@@ -68,8 +78,17 @@ Isso ativara o sistema de ajuda que analisa o estado do seu projeto e recomenda 
 ```
 Bruno cuida de tudo - da spec a implementacao.
 
+## Outros Comandos do CLI
+
+```bash
+npx volcano-agents list            # Listar agentes e skills
+npx volcano-agents list --agents   # Listar apenas agentes
+npx volcano-agents uninstall       # Remover VA do projeto
+```
+
 ## Dicas
 
 - Use `//VA-modo-festa` para obter perspectivas de multiplos agentes sobre decisoes importantes
 - Cada agente pode ser chamado independentemente a qualquer momento
 - Documente seu projeto com `//VA-agente-redator-tecnico` para que os outros agentes tenham mais contexto
+- Para atualizar, basta rodar `npx volcano-agents install` novamente - os arquivos serao sobrescritos preservando suas configuracoes

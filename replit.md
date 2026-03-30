@@ -97,7 +97,28 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 
 ## VA (Volcano Agents) Framework
 
-`volcano-agents/` contains a proprietary AI agent framework — a Portuguese-language adaptation of BMAD-METHOD. It is a standalone directory (not a workspace package) containing documentation, agent personas, workflows, and templates.
+`volcano-agents/` contains a proprietary AI agent framework — a Portuguese-language adaptation of BMAD-METHOD. It is an npm-publishable package with a CLI installer.
+
+### Installation (CLI)
+
+```bash
+npx volcano-agents install          # Interactive install
+npx volcano-agents install --full   # Non-interactive, all defaults
+npx volcano-agents status           # Check install status
+npx volcano-agents list             # List agents and skills
+npx volcano-agents uninstall        # Remove from project
+```
+
+### CLI Source
+
+- `package.json` — npm package config with `bin` pointing to `tools/installer/va-cli.js`
+- `tools/installer/va-cli.js` — CLI entry point (commander-based)
+- `tools/installer/commands/` — install, uninstall, status, list commands
+- `tools/installer/core/installer.js` — Core installer logic (copy skills, create configs, generate IDE stubs)
+
+### Supported IDEs
+
+Claude Code, Cursor, VS Code (Copilot), Augment Code, Kiro, Trae
 
 ### Structure
 
@@ -106,10 +127,8 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 - `src/vam-skills/2-planejamento/` — Phase 2: Planning (PM agent, UX designer, PRD create/validate/edit, UX design)
 - `src/vam-skills/3-solucao/` — Phase 3: Solution (architect agent, architecture, epics/stories, readiness check)
 - `src/vam-skills/4-implementacao/` — Phase 4: Implementation (SM, dev, QA, flash-dev agents, sprint planning, story creation, code review, retrospective, E2E tests)
+- `templates/` — Config templates and manifesto-agentes.csv
 - `docs/` — Quick-start and customization guides
-- `MAPEAMENTO-ARQUIVOS.md` — File mapping BMAD → VA for manual sync
-- `CHANGELOG-BMAD-REF.md` — BMAD version tracking
-- `_bmad-referencia/` — BMAD snapshot for comparison
 
 ### Key Conventions
 
@@ -118,7 +137,5 @@ Utility scripts package. Each script is a `.ts` file in `src/` with a correspond
 - Output folder: `_va-output/`
 - All content in Brazilian Portuguese
 - 9 agent personas: Maria, Joao, Vicente, Roberto, Amanda, Queiroz, Patricia, Sandra, Bruno
-- 94 total files across agents, workflows, templates, and docs
 - Step files ("passos"): va-criar-prd (5 steps in passos-c/), va-criar-arquitetura (5 steps in passos/), va-dev-rapido (4 steps in passos/)
 - Checklists: checklist-validacao-prd.md, checklist-arquitetura.md in respective dados/ dirs
-- Templates: config-vam.yaml, config-core.yaml, manifesto-agentes.csv in templates/

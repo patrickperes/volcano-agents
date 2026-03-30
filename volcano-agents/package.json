@@ -1,0 +1,48 @@
+{
+  "name": "volcano-agents",
+  "version": "1.0.0",
+  "description": "VA (Volcano Agents) - Framework de Desenvolvimento Agil com IA em Portugues",
+  "keywords": [
+    "agile",
+    "ai",
+    "agents",
+    "development",
+    "methodology",
+    "portuguese",
+    "volcano-agents",
+    "va"
+  ],
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "license": "MIT",
+  "author": "",
+  "main": "tools/installer/va-cli.js",
+  "bin": {
+    "va": "tools/installer/va-cli.js",
+    "volcano-agents": "tools/installer/va-cli.js"
+  },
+  "scripts": {
+    "va:install": "node tools/installer/va-cli.js install",
+    "va:uninstall": "node tools/installer/va-cli.js uninstall",
+    "va:status": "node tools/installer/va-cli.js status"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^14.0.0",
+    "fs-extra": "^11.3.0",
+    "js-yaml": "^4.1.0"
+  },
+  "files": [
+    "tools/",
+    "src/",
+    "templates/",
+    "docs/",
+    "README.md",
+    "MAPEAMENTO-ARQUIVOS.md"
+  ]
+}
