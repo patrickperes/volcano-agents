@@ -36,7 +36,7 @@ Anexe ao arquivo de saida:
 
 ### 4. Revisao de Consistencia
 
-Execute a checklist de validacao (carregue `./dados/checklist-validacao-prd.md`):
+Execute a checklist de validacao (carregue `../dados/checklist-validacao-prd.md`):
 
 **Verificacoes criticas:**
 - [ ] Todas as secoes obrigatorias estao preenchidas (sem placeholders)

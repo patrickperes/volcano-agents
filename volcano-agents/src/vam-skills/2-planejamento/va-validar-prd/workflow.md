@@ -27,7 +27,7 @@ VOCE DEVE SEMPRE FALAR em `{communication_language}`.
 
 1. Carregue o PRD de `{planning_artifacts}/prd.md`
 2. Se nao existir, informe o usuario e sugira criar com `va-criar-prd`
-3. Carregue tambem a checklist de validacao de `../../va-criar-prd/dados/checklist-validacao-prd.md` se existir
+3. Carregue tambem a checklist de validacao de `../va-criar-prd/dados/checklist-validacao-prd.md` se existir
 
 ### Passo 2 - Validacao Estrutural
 
