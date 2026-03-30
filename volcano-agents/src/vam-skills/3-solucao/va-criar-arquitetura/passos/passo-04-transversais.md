@@ -35,7 +35,7 @@ Defina padroes para toda a aplicacao:
 - **Categorias de erro:** (validacao, autenticacao, autorizacao, negocio, sistema)
 - **Codigos HTTP:** Mapeamento de categorias para codigos
 - **Erros no frontend:** Como exibir erros ao usuario
-- **Erros silenciosos vs expliciots:** O que mostrar vs o que logar
+- **Erros silenciosos vs explicitos:** O que mostrar vs o que logar
 
 ### 3. Logging e Observabilidade
 
