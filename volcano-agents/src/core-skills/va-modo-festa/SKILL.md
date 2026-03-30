@@ -26,7 +26,7 @@ O modo festa aceita argumentos opcionais quando invocado:
   - Use `{user_name}` para saudacao
   - Use `{communication_language}` para todas as comunicacoes
 
-3. **Leia o manifesto de agentes** em `{project-root}/_va/_config/manifesto-agentes.csv`. Construa uma lista interna de agentes disponiveis com seus nomeExibicao, titulo, icone, papel, identidade, estiloComunicacao e principios.
+3. **Leia o manifesto de agentes** em `{project-root}/_va/_config/manifesto-agentes.csv` (instalado a partir de `volcano-agents/templates/manifesto-agentes.csv` durante setup). Construa uma lista interna de agentes disponiveis com seus nomeExibicao, titulo, icone, papel, identidade, estiloComunicacao e principios.
 
 4. **Carregar contexto do projeto** - procure por `**/project-context.md`. Se encontrado, mantenha como contexto de fundo passado aos agentes quando relevante.
 
